@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions name="Services"
+ xmlns="http://schemas.xmlsoap.org/wsdl/"
+ xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+ xmlns:tns="http://example.com/services"
+ xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+ targetNamespace="http://example.com/services">
+
+<!-- ================= TYPES ================= -->
+<types>
+  <xsd:schema targetNamespace="http://example.com/services">
+
+    <xsd:element name="Request">
+      <xsd:complexType>
+        <xsd:sequence>
+          <xsd:element name="a" type="xsd:float"/>
+          <xsd:element name="b" type="xsd:float"/>
+        </xsd:sequence>
+      </xsd:complexType>
+    </xsd:element>
+
+    <xsd:element name="TempRequest">
+      <xsd:complexType>
+        <xsd:sequence>
+          <xsd:element name="celsius" type="xsd:float"/>
+          <xsd:element name="fahrenheit" type="xsd:float"/>
+        </xsd:sequence>
+      </xsd:complexType>
+    </xsd:element>
+
+    <xsd:element name="Response">
+      <xsd:complexType>
+        <xsd:sequence>
+          <xsd:element name="result" type="xsd:float"/>
+        </xsd:sequence>
+      </xsd:complexType>
+    </xsd:element>
+
+  </xsd:schema>
+</types>
+
+<!-- ================= MESSAGES ================= -->
+<message name="CalcInput">
+  <part name="parameters" element="tns:Request"/>
+</message>
+
+<message name="CalcOutput">
+  <part name="parameters" element="tns:Response"/>
+</message>
+
+<message name="TempInput">
+  <part name="parameters" element="tns:TempRequest"/>
+</message>
+
+<message name="TempOutput">
+  <part name="parameters" element="tns:Response"/>
+</message>
+
+<!-- ================= CALCULATOR PORT ================= -->
+<portType name="CalculatorPortType">
+
+  <operation name="Add">
+    <input message="tns:CalcInput"/>
+    <output message="tns:CalcOutput"/>
+  </operation>
+
+  <operation name="Subtract">
+    <input message="tns:CalcInput"/>
+    <output message="tns:CalcOutput"/>
+  </operation>
+
+  <operation name="Multiply">
+    <input message="tns:CalcInput"/>
+    <output message="tns:CalcOutput"/>
+  </operation>
+
+  <operation name="Divide">
+    <input message="tns:CalcInput"/>
+    <output message="tns:CalcOutput"/>
+  </operation>
+
+  <operation name="Modulo">
+    <input message="tns:CalcInput"/>
+    <output message="tns:CalcOutput"/>
+  </operation>
+
+  <operation name="Power">
+    <input message="tns:CalcInput"/>
+    <output message="tns:CalcOutput"/>
+  </operation>
+
+</portType>
+
+<!-- ================= TEMPERATURE PORT ================= -->
+<portType name="TemperaturePortType">
+
+  <operation name="CelsiusToFahrenheit">
+    <input message="tns:TempInput"/>
+    <output message="tns:TempOutput"/>
+  </operation>
+
+  <operation name="FahrenheitToCelsius">
+    <input message="tns:TempInput"/>
+    <output message="tns:TempOutput"/>
+  </operation>
+
+  <operation name="CelsiusToKelvin">
+    <input message="tns:TempInput"/>
+    <output message="tns:TempOutput"/>
+  </operation>
+
+</portType>
+
+<!-- ================= BINDINGS ================= -->
+<binding name="CalculatorBinding" type="tns:CalculatorPortType">
+  <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+
+  <operation name="Add"><soap:operation soapAction="Add"/><input><soap:body use="literal"/></input><output><soap:body use="literal"/></output></operation>
+  <operation name="Subtract"><soap:operation soapAction="Subtract"/><input><soap:body use="literal"/></input><output><soap:body use="literal"/></output></operation>
+  <operation name="Multiply"><soap:operation soapAction="Multiply"/><input><soap:body use="literal"/></input><output><soap:body use="literal"/></output></operation>
+  <operation name="Divide"><soap:operation soapAction="Divide"/><input><soap:body use="literal"/></input><output><soap:body use="literal"/></output></operation>
+  <operation name="Modulo"><soap:operation soapAction="Modulo"/><input><soap:body use="literal"/></input><output><soap:body use="literal"/></output></operation>
+  <operation name="Power"><soap:operation soapAction="Power"/><input><soap:body use="literal"/></input><output><soap:body use="literal"/></output></operation>
+</binding>
+
+<binding name="TemperatureBinding" type="tns:TemperaturePortType">
+  <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+
+  <operation name="CelsiusToFahrenheit"><soap:operation soapAction="CelsiusToFahrenheit"/></operation>
+  <operation name="FahrenheitToCelsius"><soap:operation soapAction="FahrenheitToCelsius"/></operation>
+  <operation name="CelsiusToKelvin"><soap:operation soapAction="CelsiusToKelvin"/></operation>
+</binding>
+
+<!-- ================= SERVICES ================= -->
+<service name="CalculatorService">
+  <port name="CalculatorPort" binding="tns:CalculatorBinding">
+    <soap:address location="http://localhost:8000/calculator"/>
+  </port>
+</service>
+
+<service name="TemperatureService">
+  <port name="TemperaturePort" binding="tns:TemperatureBinding">
+    <soap:address location="http://localhost:8000/temperature"/>
+  </port>
+</service>
+
+</definitions>
